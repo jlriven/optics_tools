@@ -1,0 +1,41 @@
+# 光学工具包配置
+
+# 数据库配置
+database:
+  url: "sqlite:///./tasks.db"
+  echo: false
+  pool_size: 5
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: null
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# CLI配置
+cli:
+  default_format: "table"
+  colors: true
+  page_size: 20
+
+# GUI配置
+gui:
+  theme: "default"
+  language: "zh-CN"
+  auto_refresh: true
+  refresh_interval: 5
+
+# 计算配置
+computation:
+  max_grid_size: 1024
+  max_computation_time: 300
+  cache_enabled: true
+  cache_size: 100
+  parallel_enabled: true
+  max_workers: 4
+
+# 安全配置
+security:
+  secret_key: null
+  token_expire_hours: 24
+  enable_auth: false

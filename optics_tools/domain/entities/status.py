@@ -1,0 +1,64 @@
+"""
+任务状态枚举
+"""
+from enum import Enum
+
+
+class Status(str, Enum):
+    """任务状态"""
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    PAUSED = "paused"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+    FAILED = "failed"
+    
+    @classmethod
+    def get_all(cls):
+        """获取所有状态"""
+        return [status.value for status in cls]
+    
+    def get_display_name(self) -> str:
+        """获取显示名称"""
+        display_names = {
+            Status.PENDING: "待开始",
+            Status.IN_PROGRESS: "进行中",
+            Status.PAUSED: "已暂停",
+            Status.COMPLETED: "已完成",
+            Status.CANCELLED: "已取消",
+            Status.FAILED: "计算失败"
+        }
+        return display_names.get(self, self.value)
+    
+    def get_color(self) -> str:
+        """获取对应的颜色"""
+        colors = {
+            Status.PENDING: "gray",
+            Status.IN_PROGRESS: "blue",
+            Status.PAUSED: "orange",
+            Status.COMPLETED: "green",
+            Status.CANCELLED: "red",
+            Status.FAILED: "darkred"
+        }
+        return colors.get(self, "black")
+    
+    def is_terminal(self) -> bool:
+        """是否为终止状态"""
+        return self in [Status.COMPLETED, Status.CANCELLED, Status.FAILED]
+    
+    def is_active(self) -> bool:
+        """是否为活动状态"""
+        return self in [Status.IN_PROGRESS, Status.PAUSED]
+    
+    def can_transition_to(self, target_status: 'Status') -> bool:
+        """检查是否可以转换到目标状态"""
+        # 定义状态转换规则
+        transitions = {
+            Status.PENDING: [Status.IN_PROGRESS, Status.CANCELLED],
+            Status.IN_PROGRESS: [Status.PAUSED, Status.COMPLETED, Status.CANCELLED, Status.FAILED],
+            Status.PAUSED: [Status.IN_PROGRESS, Status.CANCELLED, Status.FAILED],
+            Status.COMPLETED: [],  # 终止状态，不能再转换
+            Status.CANCELLED: [],   # 终止状态，不能再转换
+            Status.FAILED: [Status.PENDING, Status.CANCELLED]  # 失败后可以重试或取消
+        }
+        return target_status in transitions.get(self, [])
