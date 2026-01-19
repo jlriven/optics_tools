@@ -89,7 +89,7 @@ class TestFileStorage:
 
         # 保存JSON
         saved_path = file_storage.save_json(data, path)
-        assert saved_path.endswith("test/data.json")
+        assert saved_path.replace("\\", "/").endswith("test/data.json")
 
         # 加载JSON
         loaded_data = file_storage.load_json(path)
