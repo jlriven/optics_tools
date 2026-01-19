@@ -4,13 +4,39 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
 from uuid import UUID
+from datetime import datetime
 
 from ..entities.task import Task
 
 
 class TaskFilter:
     """任务过滤器（临时定义，稍后会移到service层）"""
-    pass
+    def __init__(self, status: Optional[str] = None, task_type: Optional[str] = None, 
+                 priority: Optional[str] = None, tags: Optional[List[str]] = None,
+                 search_query: Optional[str] = None, order_by: str = "created_at", 
+                 order_desc: bool = False, has_parameters: Optional[bool] = None,
+                 has_results: Optional[bool] = None, computation_time_min: Optional[float] = None,
+                 computation_time_max: Optional[float] = None, created_after: Optional[datetime] = None,
+                 created_before: Optional[datetime] = None, updated_after: Optional[datetime] = None,
+                 updated_before: Optional[datetime] = None, completed_after: Optional[datetime] = None,
+                 completed_before: Optional[datetime] = None):
+        self.status = status
+        self.task_type = task_type
+        self.priority = priority
+        self.tags = tags
+        self.search_query = search_query
+        self.order_by = order_by
+        self.order_desc = order_desc
+        self.has_parameters = has_parameters
+        self.has_results = has_results
+        self.computation_time_min = computation_time_min
+        self.computation_time_max = computation_time_max
+        self.created_after = created_after
+        self.created_before = created_before
+        self.updated_after = updated_after
+        self.updated_before = updated_before
+        self.completed_after = completed_after
+        self.completed_before = completed_before
 
 
 class TaskRepository(ABC):

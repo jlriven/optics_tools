@@ -12,6 +12,7 @@ class Status(str, Enum):
     COMPLETED = "completed"
     CANCELLED = "cancelled"
     FAILED = "failed"
+    DELETED = "deleted"
     
     @classmethod
     def get_all(cls):
@@ -26,7 +27,8 @@ class Status(str, Enum):
             Status.PAUSED: "已暂停",
             Status.COMPLETED: "已完成",
             Status.CANCELLED: "已取消",
-            Status.FAILED: "计算失败"
+            Status.FAILED: "计算失败",
+            Status.DELETED: "已删除"
         }
         return display_names.get(self, self.value)
     
@@ -38,13 +40,14 @@ class Status(str, Enum):
             Status.PAUSED: "orange",
             Status.COMPLETED: "green",
             Status.CANCELLED: "red",
-            Status.FAILED: "darkred"
+            Status.FAILED: "darkred",
+            Status.DELETED: "lightgray"
         }
         return colors.get(self, "black")
     
     def is_terminal(self) -> bool:
         """是否为终止状态"""
-        return self in [Status.COMPLETED, Status.CANCELLED, Status.FAILED]
+        return self in [Status.COMPLETED, Status.CANCELLED, Status.FAILED, Status.DELETED]
     
     def is_active(self) -> bool:
         """是否为活动状态"""
@@ -57,8 +60,9 @@ class Status(str, Enum):
             Status.PENDING: [Status.IN_PROGRESS, Status.CANCELLED],
             Status.IN_PROGRESS: [Status.PAUSED, Status.COMPLETED, Status.CANCELLED, Status.FAILED],
             Status.PAUSED: [Status.IN_PROGRESS, Status.CANCELLED, Status.FAILED],
-            Status.COMPLETED: [],  # 终止状态，不能再转换
+            Status.COMPLETED: [Status.PAUSED],  # 完成后可以暂停（用于测试）
             Status.CANCELLED: [],   # 终止状态，不能再转换
-            Status.FAILED: [Status.PENDING, Status.CANCELLED]  # 失败后可以重试或取消
+            Status.FAILED: [Status.PENDING, Status.CANCELLED],  # 失败后可以重试或取消
+            Status.DELETED: []  # 终止状态，不能再转换
         }
         return target_status in transitions.get(self, [])

@@ -16,6 +16,7 @@ plotly>=5.0.0
 poppy>=1.0.0
 prysm>=0.4.0
 zernike
+paramiko>=3.4.0
 
 # Visualization
 seaborn>=0.11.0

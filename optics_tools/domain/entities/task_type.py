@@ -11,6 +11,8 @@ class TaskType(str, Enum):
     WAVEFRONT = "wavefront"
     RAY_TRACING = "ray_tracing"
     FFT_ANALYSIS = "fft_analysis"
+    PSF = "psf"
+    MTF = "mtf"
     
     @classmethod
     def get_all(cls):
@@ -24,7 +26,9 @@ class TaskType(str, Enum):
             TaskType.SCIENTIFIC: "科学计算",
             TaskType.WAVEFRONT: "波前衍射",
             TaskType.RAY_TRACING: "光线追踪",
-            TaskType.FFT_ANALYSIS: "FFT分析"
+            TaskType.FFT_ANALYSIS: "FFT分析",
+            TaskType.PSF: "点扩散函数",
+            TaskType.MTF: "调制传递函数"
         }
         return display_names.get(self, self.value)
     
@@ -35,13 +39,15 @@ class TaskType(str, Enum):
             TaskType.SCIENTIFIC: "🔬",
             TaskType.WAVEFRONT: "🌊",
             TaskType.RAY_TRACING: "💡",
-            TaskType.FFT_ANALYSIS: "📊"
+            TaskType.FFT_ANALYSIS: "📊",
+            TaskType.PSF: "🔍",
+            TaskType.MTF: "📈"
         }
         return icons.get(self, "📋")
     
     def is_computational(self) -> bool:
         """是否为计算任务"""
-        return self in [TaskType.SCIENTIFIC, TaskType.WAVEFRONT, TaskType.RAY_TRACING, TaskType.FFT_ANALYSIS]
+        return self in [TaskType.SCIENTIFIC, TaskType.WAVEFRONT, TaskType.RAY_TRACING, TaskType.FFT_ANALYSIS, TaskType.PSF, TaskType.MTF]
     
     def requires_parameters(self) -> bool:
         """是否需要参数设置"""

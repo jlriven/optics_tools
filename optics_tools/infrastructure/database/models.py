@@ -63,6 +63,8 @@ class TaskTable(SQLModel, table=True):
     status: Status = Field(default=Status.PENDING)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow, sa_column=Column(DateTime, onupdate=datetime.utcnow))
+    started_at: Optional[datetime] = Field(default=None)
+    completed_at: Optional[datetime] = Field(default=None)
     due_date: Optional[datetime] = Field(default=None)
     tags: Optional[str] = Field(default=None)  # JSON string for tags list
     

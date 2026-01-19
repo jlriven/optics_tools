@@ -99,4 +99,4 @@ exclude_lines = [
     "raise AssertionError",
     "raise NotImplementedError"
 ]
-target_minimum = 85
+fail_under = 85

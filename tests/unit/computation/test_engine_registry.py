@@ -46,16 +46,15 @@ class MockComputationEngine(ComputationEngine):
         """估算内存使用量（MB）"""
         return 100
 
-
-def compute(self, parameters, progress_callback=None):
-    return {
-        "id": uuid4(),
-        "task_id": uuid4(),
-        "result_type": "wavefront_field",
-        "data": {"result": "mock_result", "status": "completed"},
-        "created_at": datetime.now(),
-        "computation_time": 1.0,
-    }
+    def compute(self, parameters, progress_callback=None):
+        return ComputationResult(
+            id=uuid4(),
+            task_id=uuid4(),
+            result_type=ResultType.WAVEFRONT_FIELD,
+            metadata={"result": "mock_result", "status": "completed"},
+            created_at=datetime.now(),
+            computation_time=1.0,
+        )
 
 
 class TestEngineRegistry:
@@ -166,15 +165,15 @@ class TestComputationEngineBase:
         assert callable(engine.compute)
 
     def test_compute_with_parameters(self):
-        """测试带参数计算"""
+        """测试计算参数"""
         engine = MockComputationEngine()
 
         parameters = {"wavelength": 632.8, "aperture_diameter": 10.0, "grid_size": 512}
 
         result = engine.compute(parameters)
 
-        assert result["result"] == "mock_result"
-        assert result["status"] == "completed"
+        assert result.metadata["result"] == "mock_result"
+        assert result.metadata["status"] == "completed"
 
     def test_compute_with_progress_callback(self):
         """测试带进度回调的计算"""

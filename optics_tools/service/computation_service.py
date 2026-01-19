@@ -58,7 +58,7 @@ class ComputationService:
 
         if not task.task_type.is_computational():
             raise ComputationValidationError(
-                f"Task type {task.task_type.value} is not computational"
+                "task_type", task.task_type.value, f"Task type {task.task_type.value} is not computational"
             )
 
         if task_id in self._running_computations:
@@ -73,7 +73,7 @@ class ComputationService:
 
         # 验证参数
         if not engine.validate_parameters(task.parameters):
-            raise ComputationValidationError("Invalid computation parameters")
+            raise ComputationValidationError("parameters", str(task.parameters), "Invalid computation parameters")
 
         # 异步执行计算
         thread = threading.Thread(

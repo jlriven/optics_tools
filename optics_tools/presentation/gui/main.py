@@ -82,14 +82,14 @@ def show_sidebar():
 
         # 获取实际任务数据
         config = get_config()
-        db_engine = get_database_engine(config.database)
-        TaskService = TaskService(TaskRepositoryImpl(db_engine))
+        db_engine = get_database_engine(config)
+        task_service = TaskService(TaskRepositoryImpl(db_engine))
 
         # 获取真实任务数据
         from ...service.dto.task_filter import TaskFilter
 
         try:
-            all_tasks, total = TaskService.get_tasks(TaskFilter(), skip=0, limit=1000)
+            all_tasks, total = task_service.get_tasks(TaskFilter(), skip=0, limit=1000)
 
             # 计算统计数据
             stats = {

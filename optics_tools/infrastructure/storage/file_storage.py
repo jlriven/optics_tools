@@ -9,7 +9,7 @@ import hashlib
 import json
 from datetime import datetime
 
-from .infrastructure.config.settings import get_config_manager
+from ..config.settings import get_config_manager
 
 
 class FileStorage:
@@ -36,8 +36,11 @@ class FileStorage:
             dir_path.mkdir(parents=True, exist_ok=True)
     
     def get_path(self, relative_path: str) -> Path:
-        """获取完整路径"""
-        return self.base_dir / relative_path
+        """获取文件的绝对路径"""
+        path = self.base_dir / relative_path
+        # Create parent directories if they don't exist
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
     
     def save_file(self, content: bytes, relative_path: str, overwrite: bool = False) -> str:
         """保存文件"""

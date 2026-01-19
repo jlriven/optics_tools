@@ -147,6 +147,32 @@ class TaskUpdatedEvent(TaskEvent):
         self.updated_fields = updated_fields
 
 
+class TaskPausedEvent(TaskEvent):
+    """任务暂停事件"""
+    
+    def __init__(self, task: Task):
+        super().__init__(
+            event_type="task_paused",
+            task_id=task.id,
+            data={
+                "title": task.title,
+                "task_type": task.task_type.value
+            }
+        )
+
+class TaskResumedEvent(TaskEvent):
+    """任务恢复事件"""
+    
+    def __init__(self, task: Task):
+        super().__init__(
+            event_type="task_resumed",
+            task_id=task.id,
+            data={
+                "title": task.title,
+                "task_type": task.task_type.value
+            }
+        )
+
 class TaskDeletedEvent(TaskEvent):
     """任务删除事件"""
     

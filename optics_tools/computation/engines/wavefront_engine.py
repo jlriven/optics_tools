@@ -8,10 +8,10 @@ import matplotlib.pyplot as plt
 import io
 import base64
 
-from ..engines.base_engine import ComputationEngine
-from ..domain.entities.task_type import TaskType
-from computation.models.wavefront_params import WavefrontParameters
-from computation.models.wavefront_result import WavefrontResult
+from .base_engine import ComputationEngine
+from ...domain.entities.task_type import TaskType
+from ..models.wavefront_params import WavefrontParameters
+from ..models.wavefront_result import WavefrontResult
 
 if TYPE_CHECKING:
     from domain.extensions.computation_interface import ComputationResult

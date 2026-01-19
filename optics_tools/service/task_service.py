@@ -3,6 +3,7 @@ TaskService - 任务管理服务层实现
 """
 
 from typing import Dict, Any, List, Optional, Tuple
+from datetime import datetime, timezone
 from datetime import datetime
 from uuid import UUID, uuid4
 
@@ -21,6 +22,8 @@ from ..domain.events.task_events import (
     TaskCancelledEvent,
     TaskFailedEvent,
     TaskDeletedEvent,
+    TaskPausedEvent,
+    TaskResumedEvent,
 )
 from ..domain.exceptions.task_exceptions import TaskNotFoundError, TaskValidationError
 
@@ -30,7 +33,7 @@ class TaskService:
 
     def __init__(self, taskRepository: TaskRepository):
         """初始化TaskService"""
-        self.task_repository = TaskRepository
+        self.task_repository = taskRepository
 
     def create_task(
         self,
@@ -43,6 +46,13 @@ class TaskService:
         parameters: Optional[Dict[str, Any]] = None,
     ) -> Task:
         """创建新任务"""
+        # Validate basic data first
+        if not title or not title.strip():
+            raise TaskValidationError("Title is required")
+        
+        if len(title) > 200:
+            raise TaskValidationError("Title too long")
+
         task = Task(
             id=uuid4(),
             title=title,
@@ -53,25 +63,18 @@ class TaskService:
             tags=tags or [],
             parameters=parameters or {},
             status=Status.PENDING,
-            created_at=datetime.utcnow(),
-            updated_at=datetime.utcnow(),
+            created_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(timezone.utc),
         )
 
+        # Validate full task data
         self._validate_task_data(task)
 
         # 保存任务
         saved_task = self.task_repository.create(task)
 
         # 发布事件
-        publish_event(
-            TaskCreatedEvent(
-                task_id=saved_task.id,
-                title=saved_task.title,
-                description=saved_task.description,
-                task_type=saved_task.task_type,
-                priority=saved_task.priority,
-            )
-        )
+        publish_event(TaskCreatedEvent(saved_task))
 
         return saved_task
 
@@ -80,7 +83,7 @@ class TaskService:
         task = self.task_repository.find_by_id(task_id)
         if not task:
             raise TaskNotFoundError(str(task_id))
-        return Task
+        return task
 
     def get_tasks(
         self,
@@ -102,6 +105,7 @@ class TaskService:
         description: Optional[str] = None,
         priority: Optional[Priority] = None,
         due_date: Optional[datetime] = None,
+        tags: Optional[List[str]] = None,
     ) -> Task:
         """更新任务"""
         # 获取现有任务
@@ -116,25 +120,27 @@ class TaskService:
             task.priority = priority
         if due_date is not None:
             task.due_date = due_date
+        if tags is not None:
+            task.tags = tags
 
-        task.updated_at = datetime.now()
-
+        task._updated_at = datetime.now()
+        
         # 验证更新数据
         self._validate_task_data(task)
-
+        
         # 保存任务
-        updated_task = self.task_repository.save(task)
+        updated_task = self.task_repository.update(task)
 
         # 发布事件
-        publish_event(
-            TaskUpdatedEvent(
-                task_id=updated_task.id,
-                title=updated_task.title,
-                description=updated_task.description,
-                task_type=updated_task.task_type,
-                priority=updated_task.priority,
-            )
-        )
+        updated_fields = {}
+        if title is not None:
+            updated_fields["title"] = title
+        if description is not None:
+            updated_fields["description"] = description
+        if priority is not None:
+            updated_fields["priority"] = priority
+        
+        publish_event(TaskUpdatedEvent(updated_task, updated_fields))
 
         return updated_task
 
@@ -147,15 +153,7 @@ class TaskService:
 
         if result:
             # 发布事件
-            publish_event(
-                TaskDeletedEvent(
-                    task_id=task.id,
-                    title=task.title,
-                    description=task.description,
-                    task_type=task.task_type,
-                    priority=task.priority,
-                )
-            )
+            publish_event(TaskDeletedEvent(task))
 
         return result
 
@@ -165,18 +163,10 @@ class TaskService:
         task.start()
 
         # 保存任务
-        updated_task = self.task_repository.save(task)
+        updated_task = self.task_repository.update(task)
 
         # 发布事件
-        publish_event(
-            TaskStartedEvent(
-                task_id=updated_task.id,
-                title=updated_task.title,
-                description=updated_task.description,
-                task_type=updated_task.task_type,
-                priority=updated_task.priority,
-            )
-        )
+        publish_event(TaskStartedEvent(updated_task))
 
         return updated_task
 
@@ -191,41 +181,78 @@ class TaskService:
             task.computation_time = computation_time
 
         # 保存任务
-        updated_task = self.task_repository.save(task)
+        updated_task = self.task_repository.update(task)
 
         # 发布事件
-        publish_event(
-            TaskCompletedEvent(
-                task_id=updated_task.id,
-                title=updated_task.title,
-                description=updated_task.description,
-                task_type=updated_task.task_type,
-                priority=updated_task.priority,
-                results=task.results,
-                computation_time=task.computation_time,
-            )
-        )
+        duration = task.get_duration() if hasattr(task, 'get_duration') else None
+        publish_event(TaskCompletedEvent(updated_task, duration))
+
+        return updated_task
+    
+    def get_task_statistics(self) -> Dict[str, Any]:
+        """获取任务统计信息"""
+        # 按状态统计
+        status_counts = {}
+        for status in Status:
+            status_tasks = self.task_repository.find_by_status(status.value)
+            status_counts[status.value] = len(status_tasks)
+        
+        # 按类型统计
+        type_counts = {}
+        for task_type in TaskType:
+            type_tasks = self.task_repository.find_by_type(task_type.value)
+            type_counts[task_type.value] = len(type_tasks)
+        
+        # 按优先级统计
+        priority_counts = {}
+        all_tasks = self.task_repository.find_all()
+        for priority in Priority:
+            priority_tasks = [t for t in all_tasks if t.priority == priority]
+            priority_counts[priority.value] = len(priority_tasks)
+        
+        return {
+            "by_status": status_counts,
+            "by_type": type_counts,
+            "by_priority": priority_counts,
+            "total_tasks": len(all_tasks),
+        }
+    
+    def cancel_task(self, task_id: UUID, reason: Optional[str] = None) -> Task:
+        """取消任务"""
+        task = self.get_task_by_id(task_id)
+        task.cancel(reason)
+
+        # 保存任务
+        updated_task = self.task_repository.update(task)
+
+        # 发布事件
+        publish_event(TaskCancelledEvent(updated_task))
 
         return updated_task
 
-    def cancel_task(self, task_id: UUID) -> Task:
-        """取消任务"""
+    def pause_task(self, task_id: UUID) -> Task:
+        """暂停任务"""
         task = self.get_task_by_id(task_id)
-        task.cancel()
+        task.pause()
 
         # 保存任务
-        updated_task = self.task_repository.save(task)
+        updated_task = self.task_repository.update(task)
 
         # 发布事件
-        publish_event(
-            TaskCancelledEvent(
-                task_id=updated_task.id,
-                title=updated_task.title,
-                description=updated_task.description,
-                task_type=updated_task.task_type,
-                priority=updated_task.priority,
-            )
-        )
+        publish_event(TaskPausedEvent(updated_task))
+
+        return updated_task
+
+    def resume_task(self, task_id: UUID) -> Task:
+        """恢复任务"""
+        task = self.get_task_by_id(task_id)
+        task.resume()
+
+        # 保存任务
+        updated_task = self.task_repository.update(task)
+
+        # 发布事件
+        publish_event(TaskResumedEvent(updated_task))
 
         return updated_task
 
@@ -235,19 +262,10 @@ class TaskService:
         task.fail(error_message)
 
         # 保存任务
-        updated_task = self.task_repository.save(task)
+        updated_task = self.task_repository.update(task)
 
         # 发布事件
-        publish_event(
-            TaskFailedEvent(
-                task_id=updated_task.id,
-                title=updated_task.title,
-                description=updated_task.description,
-                task_type=updated_task.task_type,
-                priority=updated_task.priority,
-                error_message=error_message,
-            )
-        )
+        publish_event(TaskFailedEvent(updated_task, error_message))
 
         return updated_task
 
@@ -291,51 +309,28 @@ class TaskService:
 
     def get_pending_tasks(self) -> List[Task]:
         """获取待开始任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.status = self.task_repository.Status(Status.PENDING.value)
-        return self.task_repository.find_by_status(filters)
+        return self.task_repository.find_by_status(Status.PENDING.value)
 
     def get_in_progress_tasks(self) -> List[Task]:
         """获取进行中任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.status = self.task_repository.Status(Status.IN_PROGRESS.value)
-        return self.task_repository.find_by_status(filters)
+        return self.task_repository.find_by_status(Status.IN_PROGRESS.value)
 
     def get_completed_tasks(self) -> List[Task]:
         """获取已完成任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.status = self.task_repository.Status(Status.COMPLETED.value)
-        return self.task_repository.find_by_status(filters)
+        return self.task_repository.find_by_status(Status.COMPLETED.value)
 
     def get_failed_tasks(self) -> List[Task]:
         """获取失败任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.status = self.task_repository.Status(Status.FAILED.value)
-        return self.task_repository.find_by_status(filters)
+        return self.task_repository.find_by_status(Status.FAILED.value)
 
     def get_tasks_by_type(self, task_type: TaskType) -> List[Task]:
         """根据类型获取任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.task_type = self.task_repository.TaskType(task_type.value)
-        return self.task_repository.find_by_status(filters)
+        return self.task_repository.find_by_type(task_type.value)
 
     def get_tasks_by_priority(self, priority: Priority) -> List[Task]:
         """根据优先级获取任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.priority = self.task_repository.Priority(Priority.HIGH.value)
-        return self.task_repository.find_by_status(filters)
+        all_tasks = self.task_repository.find_all()
+        return [task for task in all_tasks if task.priority == priority]
 
     def search_tasks(self, query: str) -> List[Task]:
         """搜索任务"""
@@ -347,11 +342,8 @@ class TaskService:
 
     def get_high_priority_tasks(self) -> List[Task]:
         """获取高优先级任务"""
-        from ..service.dto.task_filter import TaskFilter
-
-        filters = RepositoryTaskFilter()
-        filters.priority = self.task_repository.Priority(Priority.HIGH.value)
-        return self.task_repository.find_by_status(filters)
+        all_tasks = self.task_repository.find_all()
+        return [task for task in all_tasks if task.priority == Priority.HIGH]
 
     def get_overdue_tasks(self) -> List[Task]:
         """获取过期任务"""
@@ -361,10 +353,41 @@ class TaskService:
     def _validate_task_data(self, task: Task) -> None:
         """验证任务数据"""
         if not task.title or not task.title.strip():
-            raise TaskValidationError("任务标题不能为空")
-
+            raise TaskValidationError("Task title cannot be empty")
+        
         if len(task.title) > 200:
             raise TaskValidationError("任务标题不能超过200个字符")
+        
+        if len(task.tags) > 10:
+            raise TaskValidationError("Maximum 10 tags allowed")
+        
+        if task.due_date:
+            # Ensure both datetimes are timezone-aware for comparison
+            due_date = task.due_date
+            created_at = task.created_at
+            if due_date.tzinfo is None:
+                due_date = due_date.replace(tzinfo=timezone.utc)
+            if created_at.tzinfo is None:
+                created_at = created_at.replace(tzinfo=timezone.utc)
+            
+            if due_date < created_at:
+                raise TaskValidationError("Due date must be in future")
+
+    def get_tasks_by_status(self, status: Status) -> List[Task]:
+        """根据状态获取任务列表"""
+        return self.task_repository.find_by_status(status.value)
+
+    def get_tasks_by_tags(self, tags: List[str]) -> List[Task]:
+        """根据标签获取任务列表"""
+        return self.task_repository.find_by_tags(tags)
+
+    def delete_task(self, task_id: UUID) -> bool:
+        """删除任务"""
+        task = self.get_task_by_id(task_id)
+        task.delete()
+        
+        # 从数据库删除
+        return self.task_repository.delete(task_id)
 
 
 class TaskServiceManager:

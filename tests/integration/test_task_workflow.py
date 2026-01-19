@@ -3,7 +3,7 @@
 """
 import pytest
 from uuid import uuid4
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from optics_tools.infrastructure.database.connection import DatabaseManager
 from optics_tools.infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
@@ -39,11 +39,11 @@ class TestTaskWorkflow:
         """测试完整的任务工作流"""
         # 1. 创建任务
         task = task_service.create_task(
-            title="波前衍射计算",
-            description="计算光学系统的波前衍射分布",
+            title="集成测试任务",
+            description="这是一个集成测试任务",
             task_type=TaskType.WAVEFRONT,
             priority=Priority.HIGH,
-            due_date=datetime.utcnow() + timedelta(days=3),
+            due_date=datetime.now(timezone.utc) + timedelta(days=3),
             tags=["光学", "衍射", "计算"],
             parameters={
                 "wavelength": 632.8,
@@ -54,7 +54,7 @@ class TestTaskWorkflow:
         )
         
         assert task.status == Status.PENDING
-        assert task.title == "波前衍射计算"
+        assert task.title == "集成测试任务"
         assert task.task_type == TaskType.WAVEFRONT
         assert task.priority == Priority.HIGH
         
@@ -106,7 +106,7 @@ class TestTaskWorkflow:
         assert len(tagged_tasks) >= 1
         
         # 10. 搜索任务
-        search_results = task_service.search_tasks("衍射")
+        search_results = task_service.search_tasks("集成")
         assert len(search_results) >= 1
         
         # 11. 获取统计信息
@@ -227,4 +227,6 @@ class TestTaskWorkflow:
         
         # 验证删除
         remaining_tasks, total = task_service.get_tasks()
-        assert total < len(task_ids)  # At least some tasks should be deleted
+        remaining_task_ids = [task.id for task in remaining_tasks]
+        for deleted_task_id in task_ids:
+            assert deleted_task_id not in remaining_task_ids

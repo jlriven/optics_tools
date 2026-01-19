@@ -22,7 +22,7 @@ class ResultRepositoryImpl(ResultRepository):
         self.session = session
 
     def create(self, result: ComputationResult) -> ComputationResult:
-        """创建计算结果"""
+        """保存计算结果"""
         db_result = ComputationResultTable(
             id=result.id,
             task_id=result.task_id,
@@ -50,6 +50,10 @@ class ResultRepositoryImpl(ResultRepository):
         self.session.refresh(db_result)
 
         return self._map_to_entity(db_result)
+
+    def save(self, result: ComputationResult) -> ComputationResult:
+        """保存计算结果（别名方法）"""
+        return self.create(result)
 
     def find_by_id(self, result_id: UUID) -> Optional[ComputationResult]:
         """根据ID查找结果"""

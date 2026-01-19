@@ -51,29 +51,11 @@ class ComputationResult:
     
     def has_visual_data(self) -> bool:
         """是否包含可视化数据"""
-        return any([
-            self.wavefront_plot,
-            self.intensity_plot,
-            self.phase_plot,
-            self.psf_plot
-        ])
+        return self.wavefront_plot is not None or self.intensity_plot is not None or self.phase_plot is not None or self.psf_plot is not None
     
     def has_array_data(self) -> bool:
         """是否包含数组数据"""
-        return any([
-            self.wavefront_data,
-            self.intensity_data,
-            self.phase_data
-        ])
-    
-    def get_visual_plots(self) -> Dict[str, Optional[str]]:
-        """获取所有可视化图表"""
-        return {
-            "wavefront": self.wavefront_plot,
-            "intensity": self.intensity_plot,
-            "phase": self.phase_plot,
-            "psf": self.psf_plot
-        }
+        return self.wavefront_data is not None or self.intensity_data is not None
     
     def get_array_data(self) -> Dict[str, Optional[List[List[float]]]]:
         """获取所有数组数据"""

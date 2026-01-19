@@ -9,6 +9,10 @@ from ...infrastructure.database.connection import get_database_engine
 
 app = typer.Typer(name="optics", help="光学工具包命令行界面", no_args_is_help=True)
 
+# SSH远程执行命令
+ssh_app = typer.Typer(name="ssh", help="SSH远程执行命令")
+app.add_typer(ssh_app, name="ssh", help="SSH远程执行命令")
+
 
 @app.command()
 def hello(
@@ -182,3 +186,9 @@ def show_task(task_id: str = typer.Argument(..., help="任务ID")):
         typer.echo(f"  更新时间: {Task.updated_at}")
     except ValueError:
         typer.echo(f"❌ 无效的任务ID: {task_id}")
+
+
+if __name__ == "__main__":
+    import sys
+    exit_code = app()
+    sys.exit(exit_code)
