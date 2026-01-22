@@ -19,8 +19,8 @@ class TaskFilter(BaseModel):
     search: Optional[str] = None  # 搜索标题和描述
     
     # 科学计算过滤
-    has_parameters: bool = False
-    has_results: bool = False
+    has_parameters: Optional[bool] = None
+    has_results: Optional[bool] = None
     computation_time_min: Optional[float] = None
     computation_time_max: Optional[float] = None
     

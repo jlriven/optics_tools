@@ -26,16 +26,23 @@ def get_database_engine(config=None):
     """获取数据库引擎"""
     if config is None:
         from ...infrastructure.config.settings import get_config
-
         config = get_config()
 
+    # Handle both DatabaseConfig and AppConfig objects
+    if hasattr(config, 'url'):
+        # DatabaseConfig or similar with url attribute
+        database_url = config.url
+        echo = getattr(config, 'echo', False)
+    else:
+        # Fallback to environment
+        database_url = DATABASE_URL
+        echo = os.getenv("DB_ECHO", "False").lower() == "true"
+
     return create_engine(
-        config.database.url if config else DATABASE_URL,
-        echo=config.database.echo
-        if config
-        else os.getenv("DB_ECHO", "False").lower() == "true",
+        database_url,
+        echo=echo,
         connect_args={"check_same_thread": False}
-        if "sqlite" in (config.database.url if config else DATABASE_URL)
+        if "sqlite" in database_url
         else {},
     )
 

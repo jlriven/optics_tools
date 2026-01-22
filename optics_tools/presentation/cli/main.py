@@ -57,16 +57,18 @@ def create_task(
         "psf": TaskType.PSF,
         "mtf": TaskType.MTF,
     }
-    task_type = taskType_map.get(type, TaskType.GENERAL)
+    task_type = task_type_map.get(type, TaskType.GENERAL)
 
     # 初始化服务和数据库
     config = get_config()
     db_engine = get_database_engine(config.database)
-    task_repo = TaskRepositoryImpl(db_engine)
-    taskService = TaskService(task_repo)
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    task_repo = TaskRepositoryImpl(db_manager)
+    task_service = TaskService(task_repo)
 
     # 创建任务
-    TaskService.create_task(
+    task_service.create_task(
         title=title,
         description=description,
         task_type=task_type,
@@ -74,7 +76,7 @@ def create_task(
         tags=tags or [],
     )
 
-    typer.echo(f"✓ 创建任务: {title}")
+    typer.echo(f"[OK] 创建任务: {title}")
     if description:
         typer.echo(f"  描述: {description}")
     typer.echo(f"  优先级: {priority}")
@@ -96,7 +98,11 @@ def list_tasks(
     # 初始化服务和数据库
     config = get_config()
     db_engine = get_database_engine(config.database)
-    taskService = TaskService(TaskRepositoryImpl(db_engine))
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    
+    task_repo = TaskRepositoryImpl(db_manager)
+    task_service = TaskService(task_repo)
 
     # 转换过滤器
     from ...service.dto.task_filter import TaskFilter
@@ -134,9 +140,9 @@ def list_tasks(
             filters.task_type = TaskType_map[type]
 
     # 获取任务
-    tasks, total = TaskService.get_tasks(filters=filters, skip=0, limit=limit)
+    tasks, total = task_service.get_tasks(filters=filters, skip=0, limit=limit)
 
-    typer.echo("📋 任务列表:")
+    typer.echo("任务列表:")
     if status or priority or type:
         typer.echo(f"  过滤条件: status={status}, priority={priority}, type={type}")
     typer.echo(f"  显示数量: {len(tasks)}/{total}")
@@ -144,17 +150,17 @@ def list_tasks(
 
     for task in tasks:
         status_icon = {
-            "pending": "⏳",
-            "in_progress": "🔄",
-            "completed": "✅",
-            "failed": "❌",
-            "cancelled": "❌",
-        }.get(Task.status.value, "❓")
-        priority_icon = {"low": "🔵", "medium": "🟡", "high": "🔴"}.get(
-            Task.priority.value, "⚪"
+            "pending": "[P]",
+            "in_progress": "[R]",
+            "completed": "[C]",
+            "failed": "[F]",
+            "cancelled": "[X]",
+        }.get(task.status.value, "[?]")
+        priority_icon = {"low": "[L]", "medium": "[M]", "high": "[H]"}.get(
+            task.priority.value, "[N]"
         )
         typer.echo(
-            f"  {status_icon} {priority_icon} {Task.title} ({str(Task.id)[:8]}...)"
+            f"  {status_icon} {priority_icon} {task.title} ({str(task.id)[:8]}...)"
         )
 
 
@@ -167,11 +173,12 @@ def show_task(task_id: str = typer.Argument(..., help="任务ID")):
 
         # 初始化服务和数据库
         config = get_config()
-        db_engine = get_database_engine(config.database)
-        TaskService = TaskService(TaskRepositoryImpl(db_engine))
+        from ...infrastructure.database.connection import DatabaseManager
+        db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+        task_service = TaskService(TaskRepositoryImpl(db_manager))
 
         # 获取任务
-        Task = TaskService.get_task_by_id(task_uuid)
+        Task = task_service.get_task_by_id(task_uuid)
 
         typer.echo(f"📋 任务详情: {task_id}")
         typer.echo(f"  标题: {Task.title}")

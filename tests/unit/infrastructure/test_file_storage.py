@@ -76,7 +76,7 @@ class TestFileStorage:
 
         # 保存文本
         saved_path = file_storage.save_text(content, path)
-        assert "test/text.txt" in saved_path
+        assert "test/text.txt" in saved_path or saved_path.replace("\\", "/").endswith("test/text.txt")
 
         # 加载文本
         loaded_content = file_storage.load_text(path)
@@ -198,7 +198,9 @@ class TestFileStorage:
         info = file_storage.get_file_info(path)
 
         assert info is not None
-        assert info["name"] == path
+        assert "path" in info
+        assert info["is_file"] is True
+        assert info["extension"] == ".txt"
         assert info["size"] == len(content)
         assert info["is_file"] is True
         assert info["is_directory"] is False

@@ -2,12 +2,13 @@
 TaskService - 任务管理服务层实现
 """
 
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional, Tuple, Union
 from datetime import datetime, timezone
 from datetime import datetime
 from uuid import UUID, uuid4
 
 from ..domain.entities.task import Task, Status, Priority, TaskType
+from ..service.dto.task_filter import TaskFilter as ServiceTaskFilter
 from ..domain.repositories.task_repository import (
     TaskRepository,
     TaskFilter as RepositoryTaskFilter,
@@ -87,15 +88,45 @@ class TaskService:
 
     def get_tasks(
         self,
-        filters: Optional[RepositoryTaskFilter] = None,
+        filters: Optional[Union[RepositoryTaskFilter, ServiceTaskFilter]] = None,
         skip: int = 0,
         limit: int = 100,
     ) -> Tuple[List[Task], int]:
         """获取任务列表"""
+        # Convert ServiceTaskFilter to RepositoryTaskFilter if needed
         if filters is None:
-            filters = RepositoryTaskFilter()
+            repository_filters = RepositoryTaskFilter()
+        elif isinstance(filters, ServiceTaskFilter):
+            # Convert from service DTO to domain filter
+            # Convert enums to strings for repository filter
+            # Handle both enum objects and string values
+            status_str = filters.status.value if filters.status and hasattr(filters.status, 'value') else filters.status
+            priority_str = filters.priority.value if filters.priority and hasattr(filters.priority, 'value') else filters.priority
+            task_type_str = filters.task_type.value if filters.task_type and hasattr(filters.task_type, 'value') else filters.task_type
+            
+            repository_filters = RepositoryTaskFilter(
+                status=status_str,
+                priority=priority_str,
+                task_type=task_type_str,
+                tags=filters.tags,
+                search_query=getattr(filters, 'search', None),  # Handle both 'search' and 'search_query'
+                has_parameters=filters.has_parameters,
+                has_results=filters.has_results,
+                computation_time_min=filters.computation_time_min,
+                computation_time_max=filters.computation_time_max,
+                created_after=filters.created_after,
+                created_before=filters.created_before,
+                updated_after=filters.updated_after,
+                updated_before=filters.updated_before,
+                completed_after=filters.completed_after,
+                completed_before=filters.completed_before,
+                order_by=filters.order_by,
+                order_desc=filters.order_desc,
+            )
+        else:
+            repository_filters = filters
 
-        tasks, total = self.task_repository.find_paginated(filters, skip, limit)
+        tasks, total = self.task_repository.find_paginated(repository_filters, skip, limit)
         return tasks, total
 
     def update_task(
@@ -296,7 +327,7 @@ class TaskService:
             )
 
         # 按过期状态统计
-        overdue_count = len([t for t in all_tasks if task.is_overdue()])
+        overdue_count = len([t for t in all_tasks if t.is_overdue()])
 
         return {
             "total_tasks": len(all_tasks),
@@ -381,13 +412,7 @@ class TaskService:
         """根据标签获取任务列表"""
         return self.task_repository.find_by_tags(tags)
 
-    def delete_task(self, task_id: UUID) -> bool:
-        """删除任务"""
-        task = self.get_task_by_id(task_id)
-        task.delete()
-        
-        # 从数据库删除
-        return self.task_repository.delete(task_id)
+
 
 
 class TaskServiceManager:
@@ -399,4 +424,4 @@ class TaskServiceManager:
 
     def initialize(self, taskService: TaskService) -> None:
         """初始化TaskService"""
-        self._task_service = TaskService
+        self._task_service = taskService

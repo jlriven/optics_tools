@@ -30,8 +30,9 @@ class TestStatus:
     def test_status_iteration(self):
         """测试Status枚举迭代"""
         statuses = list(Status)
-        assert len(statuses) == 7
+        assert len(statuses) == 8
         assert Status.PENDING in statuses
+        assert Status.RUNNING in statuses
         assert Status.IN_PROGRESS in statuses
         assert Status.PAUSED in statuses
         assert Status.COMPLETED in statuses
@@ -104,9 +105,10 @@ class TestStatus:
         """测试状态转换验证"""
         # 允许的转换
         allowed_transitions = {
-            Status.PENDING: [Status.IN_PROGRESS, Status.CANCELLED],
+            Status.PENDING: [Status.RUNNING, Status.IN_PROGRESS, Status.CANCELLED],
+            Status.RUNNING: [Status.PAUSED, Status.COMPLETED, Status.CANCELLED, Status.FAILED],
             Status.IN_PROGRESS: [Status.PAUSED, Status.COMPLETED, Status.CANCELLED, Status.FAILED],
-            Status.PAUSED: [Status.IN_PROGRESS, Status.CANCELLED, Status.FAILED],
+            Status.PAUSED: [Status.RUNNING, Status.IN_PROGRESS, Status.CANCELLED, Status.FAILED],
             Status.COMPLETED: [Status.PAUSED],  # 完成后可以暂停（用于测试）
             Status.CANCELLED: [],  # 终止状态，不能再转换
             Status.FAILED: [Status.PENDING, Status.CANCELLED],  # 失败后可以重试或取消

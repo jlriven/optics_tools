@@ -2,15 +2,27 @@
 计算结果仓储接口
 """
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from datetime import datetime
 from typing import List, Optional
 from uuid import UUID
 
-from ..entities.computation_result import ComputationResult
+from ..entities.computation_result import ComputationResult, ResultType
 
 
+@dataclass
 class ComputationResultFilter:
-    """计算结果过滤器（临时定义，稍后会移到service层）"""
-    pass
+    """计算结果过滤器"""
+    task_id: Optional[UUID] = None
+    result_type: Optional[ResultType] = None
+    created_after: Optional[datetime] = None
+    created_before: Optional[datetime] = None
+    computation_time_min: Optional[float] = None
+    computation_time_max: Optional[float] = None
+    rms_error_min: Optional[float] = None
+    rms_error_max: Optional[float] = None
+    order_by: Optional[str] = None
+    order_desc: Optional[bool] = False
 
 
 class ResultRepository(ABC):

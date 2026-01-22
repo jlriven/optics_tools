@@ -57,9 +57,9 @@ class TaskRepositoryImpl(TaskRepository):
                 id=task.id,
                 title=task.title,
                 description=task.description,
-                task_type=task.task_type,
-                priority=task.priority,
-                status=task.status,
+                task_type=task.task_type.value,  # 使用枚举值
+                priority=task.priority.value,    # 使用枚举值
+                status=task.status.value,      # 使用枚举值
                 created_at=task.created_at,
                 updated_at=task.updated_at,
                 started_at=task.started_at,
@@ -70,6 +70,7 @@ class TaskRepositoryImpl(TaskRepository):
             )
             
             db_task.set_tags_list(task.tags)
+            db_task.set_parameters_dict(task.parameters)
             db_task.set_results_dict(task.results)
             db_task.set_metadata_dict(task.metadata)
             
@@ -189,14 +190,14 @@ class TaskRepositoryImpl(TaskRepository):
     def find_by_status(self, status: str) -> List[Task]:
         """根据状态查找任务"""
         with self._managed_session() as session:
-            statement = select(TaskTable).where(TaskTable.status == Status(status))
+            statement = select(TaskTable).where(TaskTable.status == status)
             db_tasks = session.execute(statement).all()
             return [self._map_to_entity(task[0]) for task in db_tasks]
     
     def find_by_type(self, task_type: str) -> List[Task]:
         """根据类型查找任务"""
         with self._managed_session() as session:
-            statement = select(TaskTable).where(TaskTable.task_type == TaskType(task_type))
+            statement = select(TaskTable).where(TaskTable.task_type == task_type)
             db_tasks = session.execute(statement).all()
             return [self._map_to_entity(task[0]) for task in db_tasks]
     
@@ -236,17 +237,24 @@ class TaskRepositoryImpl(TaskRepository):
     
     def _apply_filters(self, statement, filters: TaskFilter):
         """应用过滤条件"""
-        if filters.status:
-            statement = statement.where(TaskTable.status == filters.status)
+        if filters.status and filters.status is not None:
+            # Handle both string and enum values
+            status_value = filters.status.value if hasattr(filters.status, 'value') else filters.status
+            statement = statement.where(TaskTable.status == status_value)
         
-        if filters.priority:
-            statement = statement.where(TaskTable.priority == filters.priority)
+        if filters.priority and filters.priority is not None:
+            # Handle both string and enum values
+            priority_value = filters.priority.value if hasattr(filters.priority, 'value') else filters.priority
+            statement = statement.where(TaskTable.priority == priority_value)
         
-        if filters.task_type:
-            statement = statement.where(TaskTable.task_type == filters.task_type)
+        if filters.task_type and filters.task_type is not None:
+            # Handle both string and enum values
+            task_type_value = filters.task_type.value if hasattr(filters.task_type, 'value') else filters.task_type
+            statement = statement.where(TaskTable.task_type == task_type_value)
         
-        if filters.search_query:
-            search_pattern = f"%{filters.search_query}%"
+        search_query = getattr(filters, 'search_query', None) or getattr(filters, 'search', None)
+        if search_query:
+            search_pattern = f"%{search_query}%"
             statement = statement.where(
                 or_(
                     TaskTable.title.like(search_pattern),
@@ -254,16 +262,20 @@ class TaskRepositoryImpl(TaskRepository):
                 )
             )
         
-        if filters.has_parameters:
+        if filters.has_parameters is True:
             statement = statement.where(TaskTable.parameters.isnot(None))
+        elif filters.has_parameters is False:
+            statement = statement.where(TaskTable.parameters.is_(None))
         
-        if filters.has_results:
+        if filters.has_results is True:
             statement = statement.where(TaskTable.results.isnot(None))
+        elif filters.has_results is False:
+            statement = statement.where(TaskTable.results.is_(None))
         
-        if filters.computation_time_min:
+        if filters.computation_time_min is not None:
             statement = statement.where(TaskTable.computation_time >= filters.computation_time_min)
         
-        if filters.computation_time_max:
+        if filters.computation_time_max is not None:
             statement = statement.where(TaskTable.computation_time <= filters.computation_time_max)
         
         # 时间过滤
@@ -304,9 +316,9 @@ class TaskRepositoryImpl(TaskRepository):
             id=db_task.id,
             title=db_task.title,
             description=db_task.description,
-            task_type=TaskType(db_task.task_type.value),
-            priority=Priority(db_task.priority.value),
-            status=Status(db_task.status.value),
+            task_type=TaskType(db_task.task_type),
+            priority=Priority(db_task.priority),
+            status=Status(db_task.status),
             created_at=db_task.created_at,
             updated_at=db_task.updated_at,
             started_at=db_task.started_at,

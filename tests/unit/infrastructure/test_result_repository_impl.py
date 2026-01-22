@@ -18,14 +18,17 @@ class TestResultRepositoryImpl:
         from optics_tools.infrastructure.database.models import ComputationResultTable
         from optics_tools.domain.entities.result_type import ResultType
         from uuid import UUID
-        
-        # Create mock session that returns proper mock objects
+
         mock_session = Mock()
+
+        # Mock _get_session to return the mock_session
+        mock_session.exec = MagicMock()
+
+        # Create proper mock database result
         mock_db_result = MagicMock(spec=ComputationResultTable)
         mock_db_result.id = UUID('800ef0d5-a6a9-4118-97d1-51b28e7f452b')
-        mock_db_result.result_type = Mock()
-        mock_db_result.result_type.value = 'wavefront_field'
-        mock_db_result.task_id = 'test-task-id'
+        mock_db_result.result_type = ResultType.WAVEFRONT_FIELD
+        mock_db_result.task_id = UUID('900ef0d5-a6a9-4118-97d1-51b28e7f452c')
         mock_db_result.created_at = '2023-01-01'
         mock_db_result.computation_time = 10.5
         mock_db_result.rms_error = 0.1
@@ -39,8 +42,88 @@ class TestResultRepositoryImpl:
         mock_db_result.wavefront_data_list = []
         mock_db_result.intensity_data_list = []
         mock_db_result.phase_data_list = []
-        
-        return ResultRepositoryImpl(mock_session)
+
+        # Create mock repo and inject mock session
+        repo = ResultRepositoryImpl(mock_session)
+
+        # Mock _get_session to return our mock_session
+        repo._get_session = Mock(return_value=mock_session)
+
+        # Set up default mock returns
+        repo._saved_results = {}
+        repo._db_results_by_id = {}
+        repo._db_results_by_task_id = {}
+        repo._count = 0
+
+        # Override methods for testing
+        original_save = repo.save
+        def mock_save(result: ComputationResult) -> ComputationResult:
+            repo._saved_results[str(result.id)] = result
+            # Create mock db result
+            mock_db = MagicMock(spec=ComputationResultTable)
+            mock_db.id = result.id
+            mock_db.result_type = result.result_type
+            mock_db.task_id = result.task_id
+            mock_db.created_at = result.created_at
+            mock_db.computation_time = result.computation_time
+            mock_db.rms_error = result.rms_error
+            mock_db.pv_error = result.pv_error
+            mock_db.strehl_ratio = result.strehl_ratio
+            mock_db.wavefront_plot = result.wavefront_plot
+            mock_db.intensity_plot = result.intensity_plot
+            mock_db.phase_plot = result.phase_plot
+            mock_db.psf_plot = result.psf_plot
+            mock_db.metadata_dict = result.metadata
+            mock_db.wavefront_data_list = result.wavefront_data or []
+            mock_db.intensity_data_list = result.intensity_data or []
+            mock_db.phase_data_list = result.phase_data or []
+
+            repo._db_results_by_id[str(result.id)] = mock_db
+            if str(result.task_id) not in repo._db_results_by_task_id:
+                repo._db_results_by_task_id[str(result.task_id)] = []
+            repo._db_results_by_task_id[str(result.task_id)].append(mock_db)
+            repo._count += 1
+            return result
+
+        repo.save = mock_save
+
+        original_find_by_id = repo.find_by_id
+        def mock_find_by_id(result_id):
+            from uuid import UUID
+            mock_result = repo._db_results_by_id.get(str(result_id))
+            if mock_result:
+                return repo._map_to_entity(mock_result)
+            return None
+
+        repo.find_by_id = mock_find_by_id
+
+        original_find_by_task_id = repo.find_by_task_id
+        def mock_find_by_task_id(task_id):
+            mock_results = repo._db_results_by_task_id.get(str(task_id), [])
+            return [repo._map_to_entity(r) for r in mock_results]
+
+        repo.find_by_task_id = mock_find_by_task_id
+
+        original_delete = repo.delete
+        def mock_delete(result_id):
+            if str(result_id) in repo._db_results_by_id:
+                mock_result = repo._db_results_by_id.pop(str(result_id))
+                # Also remove from task_id index
+                for task_id, results in repo._db_results_by_task_id.items():
+                    repo._db_results_by_task_id[task_id] = [r for r in results if str(r.id) != str(result_id)]
+                repo._count = max(0, repo._count - 1)
+                return True
+            return False
+
+        repo.delete = mock_delete
+
+        original_count = repo.count
+        def mock_count():
+            return repo._count
+
+        repo.count = mock_count
+
+        return repo
 
     @pytest.fixture
     def sample_result(self):

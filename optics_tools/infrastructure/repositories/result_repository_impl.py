@@ -2,7 +2,7 @@
 计算结果仓储实现
 """
 
-from typing import List, Optional
+from typing import List, Optional, Union
 from uuid import UUID
 from sqlmodel import Session, select, and_, or_, func, desc
 
@@ -13,20 +13,35 @@ from ...domain.repositories.result_repository import (
     ComputationResultFilter,
 )
 from ...infrastructure.database.models import ComputationResultTable
+from ...infrastructure.database.connection import DatabaseManager
 
 
 class ResultRepositoryImpl(ResultRepository):
     """计算结果仓储实现"""
 
-    def __init__(self, session: Session):
-        self.session = session
+    def __init__(self, session_or_manager: Union[Session, DatabaseManager]):
+        if isinstance(session_or_manager, DatabaseManager):
+            self.db_manager = session_or_manager
+            self.session = None
+        else:
+            self.db_manager = None
+            self.session = session_or_manager
+    
+    def _get_session(self) -> Session:
+        if self.session:
+            return self.session
+        elif self.db_manager:
+            return self.db_manager.get_session()
+        else:
+            raise ValueError("No session or database manager available")
 
     def create(self, result: ComputationResult) -> ComputationResult:
         """保存计算结果"""
+        session = self._get_session()
         db_result = ComputationResultTable(
             id=result.id,
             task_id=result.task_id,
-            result_type=result.result_type,
+            result_type=result.result_type.value,  # 使用枚举值
             data_path=result.data_path,
             created_at=result.created_at,
             computation_time=result.computation_time,
@@ -45,9 +60,9 @@ class ResultRepositoryImpl(ResultRepository):
         db_result.set_intensity_data_list(result.intensity_data or [])
         db_result.set_phase_data_list(result.phase_data or [])
 
-        self.session.add(db_result)
-        self.session.commit()
-        self.session.refresh(db_result)
+        session.add(db_result)
+        session.commit()
+        session.refresh(db_result)
 
         return self._map_to_entity(db_result)
 
@@ -57,10 +72,11 @@ class ResultRepositoryImpl(ResultRepository):
 
     def find_by_id(self, result_id: UUID) -> Optional[ComputationResult]:
         """根据ID查找结果"""
+        session = self._get_session()
         statement = select(ComputationResultTable).where(
             ComputationResultTable.id == result_id
         )
-        db_result = self.session.exec(statement).first()
+        db_result = session.execute(statement).first()
         return self._map_to_entity(db_result) if db_result else None
 
     def find_by_task_id(self, task_id: UUID) -> List[ComputationResult]:
@@ -68,7 +84,7 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.task_id == task_id
         )
-        db_results = self.session.exec(statement).all()
+        db_results = self._get_session().exec(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def find_all(
@@ -80,7 +96,7 @@ class ResultRepositoryImpl(ResultRepository):
         if filters:
             statement = self._apply_filters(statement, filters)
 
-        db_results = self.session.exec(statement).all()
+        db_results = self._get_session().exec(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def find_paginated(
@@ -111,11 +127,11 @@ class ResultRepositoryImpl(ResultRepository):
                 statement = statement.order_by(order_column)
 
         # 获取总数
-        total = self.session.exec(count_statement).one()
+        total = self._get_session().exec(count_statement).one()
 
         # 应用分页
         statement = statement.offset(skip).limit(limit)
-        db_results = self.session.exec(statement).all()
+        db_results = self._get_session().exec(statement).all()
 
         results = [self._map_to_entity(result) for result in db_results]
         return results, total
@@ -125,7 +141,7 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.id == result.id
         )
-        db_result = self.session.exec(statement).first()
+        db_result = self._get_session().exec(statement).first()
 
         if db_result:
             # 更新基本字段
@@ -145,8 +161,8 @@ class ResultRepositoryImpl(ResultRepository):
             db_result.set_intensity_data_list(result.intensity_data or [])
             db_result.set_phase_data_list(result.phase_data or [])
 
-            self.session.commit()
-            self.session.refresh(db_result)
+            self._get_session().commit()
+            self._get_session().refresh(db_result)
 
             return self._map_to_entity(db_result)
 
@@ -157,11 +173,11 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.id == result_id
         )
-        db_result = self.session.exec(statement).first()
+        db_result = self._get_session().exec(statement).first()
 
         if db_result:
-            self.session.delete(db_result)
-            self.session.commit()
+            self._get_session().delete(db_result)
+            self._get_session().commit()
             return True
 
         return False
@@ -171,12 +187,12 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.task_id == task_id
         )
-        db_results = self.session.exec(statement).all()
+        db_results = self._get_session().exec(statement).all()
 
         for db_result in db_results:
-            self.session.delete(db_result)
+            self._get_session().delete(db_result)
 
-        self.session.commit()
+        self._get_session().commit()
         return len(db_results) > 0
 
     def count(self, filters: Optional[ComputationResultFilter] = None) -> int:
@@ -186,14 +202,14 @@ class ResultRepositoryImpl(ResultRepository):
         if filters:
             statement = self._apply_filters(statement, filters)
 
-        return self.session.exec(statement).one()
+        return self._get_session().exec(statement).one()
 
     def find_by_type(self, result_type: str) -> List[ComputationResult]:
         """根据结果类型查找"""
         statement = select(ComputationResultTable).where(
             ComputationResultTable.result_type == ResultType(result_type)
         )
-        db_results = self.session.exec(statement).all()
+        db_results = self._get_session().exec(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def _apply_filters(self, statement, filters: ComputationResultFilter):
@@ -245,7 +261,7 @@ class ResultRepositoryImpl(ResultRepository):
         return ComputationResult(
             id=db_result.id,
             task_id=db_result.task_id,
-            result_type=ResultType(db_result.result_type.value),
+            result_type=ResultType(db_result.result_type) if isinstance(db_result.result_type, str) else ResultType(db_result.result_type.value),
             data_path=db_result.data_path,
             metadata=db_result.get_metadata_dict(),
             created_at=db_result.created_at,

@@ -7,6 +7,9 @@ from uuid import UUID
 from datetime import datetime
 
 from ..entities.task import Task
+from ..entities.status import Status
+from ..entities.priority import Priority
+from ..entities.task_type import TaskType
 
 
 class TaskFilter:
