@@ -103,29 +103,26 @@ class TaskRepositoryImpl(TaskRepository):
                       skip: int = 0, limit: int = 100) -> tuple[List[Task], int]:
         """分页查找任务"""
         with self._managed_session() as session:
-            # 构建查询
-            statement = select(TaskTable)
             count_statement = select(func.count(TaskTable.id))
-            
+
             if filters:
-                statement = self._apply_filters(statement, filters)
+                statement = self._apply_filters(select(TaskTable), filters)
                 count_statement = self._apply_filters(count_statement, filters)
-            
-            # 应用排序
-            if filters:
+            else:
+                statement = select(TaskTable)
+
+            if filters and filters.order_by:
                 order_column = getattr(TaskTable, filters.order_by, TaskTable.created_at)
                 if filters.order_desc:
                     statement = statement.order_by(desc(order_column))
                 else:
                     statement = statement.order_by(order_column)
-            
-            # 获取总数
+
             total = session.execute(count_statement).scalar()
-            
-            # 应用分页
+
             statement = statement.offset(skip).limit(limit)
             db_tasks = session.execute(statement).all()
-            
+
             tasks = [self._map_to_entity(task[0]) for task in db_tasks]
             return tasks, total
     
@@ -198,6 +195,13 @@ class TaskRepositoryImpl(TaskRepository):
         """根据类型查找任务"""
         with self._managed_session() as session:
             statement = select(TaskTable).where(TaskTable.task_type == task_type)
+            db_tasks = session.execute(statement).all()
+            return [self._map_to_entity(task[0]) for task in db_tasks]
+
+    def find_by_priority(self, priority: str) -> List[Task]:
+        """根据优先级查找任务"""
+        with self._managed_session() as session:
+            statement = select(TaskTable).where(TaskTable.priority == priority)
             db_tasks = session.execute(statement).all()
             return [self._map_to_entity(task[0]) for task in db_tasks]
     

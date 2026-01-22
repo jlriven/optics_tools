@@ -97,6 +97,11 @@ class TaskRepository(ABC):
         pass
     
     @abstractmethod
+    def find_by_priority(self, priority: str) -> List[Task]:
+        """根据优先级查找任务"""
+        pass
+
+    @abstractmethod
     def search(self, query: str) -> List[Task]:
         """搜索任务"""
         pass

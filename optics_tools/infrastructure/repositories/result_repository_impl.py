@@ -84,7 +84,7 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.task_id == task_id
         )
-        db_results = self._get_session().exec(statement).all()
+        db_results = self._get_session().execute(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def find_all(
@@ -96,7 +96,7 @@ class ResultRepositoryImpl(ResultRepository):
         if filters:
             statement = self._apply_filters(statement, filters)
 
-        db_results = self._get_session().exec(statement).all()
+        db_results = self._get_session().execute(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def find_paginated(
@@ -131,7 +131,7 @@ class ResultRepositoryImpl(ResultRepository):
 
         # 应用分页
         statement = statement.offset(skip).limit(limit)
-        db_results = self._get_session().exec(statement).all()
+        db_results = self._get_session().execute(statement).all()
 
         results = [self._map_to_entity(result) for result in db_results]
         return results, total
@@ -187,7 +187,7 @@ class ResultRepositoryImpl(ResultRepository):
         statement = select(ComputationResultTable).where(
             ComputationResultTable.task_id == task_id
         )
-        db_results = self._get_session().exec(statement).all()
+        db_results = self._get_session().execute(statement).all()
 
         for db_result in db_results:
             self._get_session().delete(db_result)
@@ -202,14 +202,14 @@ class ResultRepositoryImpl(ResultRepository):
         if filters:
             statement = self._apply_filters(statement, filters)
 
-        return self._get_session().exec(statement).one()
+        return self._get_session().execute(statement).one()
 
     def find_by_type(self, result_type: str) -> List[ComputationResult]:
         """根据结果类型查找"""
         statement = select(ComputationResultTable).where(
             ComputationResultTable.result_type == ResultType(result_type)
         )
-        db_results = self._get_session().exec(statement).all()
+        db_results = self._get_session().execute(statement).all()
         return [self._map_to_entity(result) for result in db_results]
 
     def _apply_filters(self, statement, filters: ComputationResultFilter):
