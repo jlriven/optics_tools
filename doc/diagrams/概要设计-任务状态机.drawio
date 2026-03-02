@@ -1,0 +1,215 @@
+<mxfile host="app.diagrams.net" modified="2026-01-23T00:00:00.000Z" agent="5.0" etag="v1.0" version="14.0.0" type="device">
+  <diagram id="optics-tools-task-state-machine" name="概要设计-任务状态机">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Start Node -->
+        <mxCell id="start-node" value="*" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="160" y="420" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- PENDING State -->
+        <mxCell id="pending" value="PENDING&#xa;&#xa;等待执行的任务&#xa;可修改参数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="280" y="380" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- IN_PROGRESS State -->
+        <mxCell id="in-progress" value="IN_PROGRESS&#xa;&#xa;正在执行计算&#xa;无法修改参数&#xa;可以暂停或取消" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- PAUSED State -->
+        <mxCell id="paused" value="PAUSED&#xa;&#xa;任务已暂停&#xa;可以恢复或取消" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="620" y="620" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- COMPLETED State -->
+        <mxCell id="completed" value="COMPLETED&#xa;&#xa;计算成功完成&#xa;结果已保存&#xa;可以查看和导出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="960" y="180" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- FAILED State -->
+        <mxCell id="failed" value="FAILED&#xa;&#xa;计算失败&#xa;记录错误信息&#xa;可以重试" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="960" y="620" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- CANCELLED State -->
+        <mxCell id="cancelled" value="CANCELLED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="400" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- DELETED State -->
+        <mxCell id="deleted" value="DELETED&#xa;&#xa;删除状态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="560" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- End Node 1 -->
+        <mxCell id="end-node1" value="*" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="420" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- End Node 2 -->
+        <mxCell id="end-node2" value="*" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="580" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Transition Arrows -->
+        <!-- Start to PENDING -->
+        <mxCell id="trans1" value="创建任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="start-node" target="pending">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="200" y="440" as="sourcePoint" />
+            <mxPoint x="280" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PENDING to IN_PROGRESS -->
+        <mxCell id="trans2" value="启动任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="pending" target="in-progress">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="420" as="sourcePoint" />
+            <mxPoint x="620" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PENDING to CANCELLED -->
+        <mxCell id="trans3" value="取消任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="pending" target="cancelled">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="440" as="sourcePoint" />
+            <mxPoint x="1320" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IN_PROGRESS to PAUSED -->
+        <mxCell id="trans4" value="暂停任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="in-progress" target="paused">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="720" y="300" as="sourcePoint" />
+            <mxPoint x="720" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IN_PROGRESS to COMPLETED -->
+        <mxCell id="trans5" value="计算完成" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="in-progress" target="completed">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="820" y="240" as="sourcePoint" />
+            <mxPoint x="960" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IN_PROGRESS to FAILED -->
+        <mxCell id="trans6" value="计算失败" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="in-progress" target="failed">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="820" y="260" as="sourcePoint" />
+            <mxPoint x="960" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IN_PROGRESS to CANCELLED -->
+        <mxCell id="trans7" value="取消计算" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="in-progress" target="cancelled">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="820" y="220" as="sourcePoint" />
+            <mxPoint x="1320" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PAUSED to IN_PROGRESS -->
+        <mxCell id="trans8" value="恢复任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="paused" target="in-progress">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="680" y="620" as="sourcePoint" />
+            <mxPoint x="680" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PAUSED to CANCELLED -->
+        <mxCell id="trans9" value="取消任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="paused" target="cancelled">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="820" y="660" as="sourcePoint" />
+            <mxPoint x="1320" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PAUSED to FAILED -->
+        <mxCell id="trans10" value="暂停时失败" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="paused" target="failed">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="820" y="680" as="sourcePoint" />
+            <mxPoint x="960" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- COMPLETED to PAUSED (special case) -->
+        <mxCell id="trans11" value="暂停(测试用)" style="endArrow=classic;html=1;strokeWidth=2;curved=1;dashed=1;" edge="1" parent="1" source="completed" target="paused">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1060" y="300" as="sourcePoint" />
+            <mxPoint x="760" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- FAILED to PENDING -->
+        <mxCell id="trans12" value="重试任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="failed" target="pending">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1060" y="680" as="sourcePoint" />
+            <mxPoint x="480" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- FAILED to CANCELLED -->
+        <mxCell id="trans13" value="取消任务" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="failed" target="cancelled">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1160" y="680" as="sourcePoint" />
+            <mxPoint x="1320" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CANCELLED to End -->
+        <mxCell id="trans14" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="cancelled" target="end-node1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1520" y="440" as="sourcePoint" />
+            <mxPoint x="1600" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DELETED to End -->
+        <mxCell id="trans15" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="deleted" target="end-node2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1520" y="600" as="sourcePoint" />
+            <mxPoint x="1600" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Title -->
+        <mxCell id="title" value="任务状态机 (Task State Machine)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="状态说明" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="800" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-active" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="legend">
+          <mxGeometry x="20" y="40" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-active-text" value="活跃状态: IN_PROGRESS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="legend">
+          <mxGeometry x="150" y="40" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-paused" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="legend">
+          <mxGeometry x="20" y="80" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-paused-text" value="暂停状态: PAUSED" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="legend">
+          <mxGeometry x="150" y="80" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-terminal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="legend">
+          <mxGeometry x="20" y="100" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-terminal-text" value="成功终止: COMPLETED" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="legend">
+          <mxGeometry x="150" y="100" width="620" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Note -->
+        <mxCell id="note" value="注: 状态转换由Task实体中的transition_to()方法控制&#xa;每个状态转换都有业务规则验证" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="840" width="560" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

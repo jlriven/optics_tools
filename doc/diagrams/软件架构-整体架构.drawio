@@ -1,0 +1,128 @@
+<mxfile host="app.diagrams.net" modified="2026-01-23T00:00:00.000Z" agent="5.0" etag="v1.0" version="14.0.0" type="device">
+  <diagram id="optics-tools-architecture" name="软件架构-整体架构">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Presentation Layer -->
+        <mxCell id="pres-layer" value="Presentation Layer (表现层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-module" value="CLI Module (Typer)&#xa;命令行界面" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="pres-layer">
+          <mxGeometry x="80" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-module" value="GUI Module (Streamlit)&#xa;Web界面" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="pres-layer">
+          <mxGeometry x="340" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="api-module" value="API Client&#xa;RESTful API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="pres-layer">
+          <mxGeometry x="600" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Service Layer -->
+        <mxCell id="service-layer" value="Service Layer (服务层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="1520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="task-service" value="Task Service&#xa;任务管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="service-layer">
+          <mxGeometry x="80" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-service" value="Computation Service&#xa;计算服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="service-layer">
+          <mxGeometry x="340" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh-service" value="SSH Service&#xa;远程执行" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="service-layer">
+          <mxGeometry x="600" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dto" value="DTOs&#xa;数据传输对象" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="service-layer">
+          <mxGeometry x="860" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Layer -->
+        <mxCell id="domain-layer" value="Domain Layer (领域层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="1520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="entities" value="Entities&#xa;实体类" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="80" y="50" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="repos" value="Repositories&#xa;仓储接口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="280" y="50" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="Events&#xa;事件系统" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="480" y="50" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="exceptions" value="Exceptions&#xa;异常定义" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="680" y="50" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="extensions" value="Extensions&#xa;插件接口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="880" y="50" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Computation Layer -->
+        <mxCell id="comp-layer" value="Computation Layer (计算层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="1520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="wavefront-eng" value="Wavefront Engine&#xa;波前衍射引擎" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="80" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ray-eng" value="Ray Tracing Engine&#xa;光线追踪引擎" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="340" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="fft-eng" value="FFT Analysis Engine&#xa;FFT分析引擎" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="600" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="engine-registry" value="Engine Registry&#xa;引擎注册表" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="860" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure Layer -->
+        <mxCell id="infra-layer" value="Infrastructure Layer (基础设施层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="1520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="Database&#xa;(SQLModel)" style="cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="80" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="file-storage" value="File Storage&#xa;文件存储" style="folder;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="340" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="config-mgr" value="Config Manager&#xa;配置管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="600" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="repos-impl" value="Repositories (Impl)&#xa;仓储实现" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="860" y="50" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows -->
+        <mxCell id="arrow1" value="" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="pres-layer" target="service-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="260" as="sourcePoint" />
+            <mxPoint x="850" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow2" value="" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="service-layer" target="domain-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="480" as="sourcePoint" />
+            <mxPoint x="850" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow3" value="" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="domain-layer" target="comp-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="700" as="sourcePoint" />
+            <mxPoint x="850" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow4" value="" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="comp-layer" target="infra-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="920" as="sourcePoint" />
+            <mxPoint x="850" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow5" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="infra-layer" target="domain-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1200" y="920" as="sourcePoint" />
+            <mxPoint x="1250" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

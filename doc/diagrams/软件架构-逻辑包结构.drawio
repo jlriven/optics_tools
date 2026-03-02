@@ -1,0 +1,349 @@
+<mxfile host="app.diagrams.net" modified="2026-01-23T00:00:00.000Z" agent="5.0" etag="v1.0" version="14.0.0" type="device">
+  <diagram id="optics-tools-logical-package" name="软件架构-逻辑包结构">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Main Container -->
+        <mxCell id="main-container" value="OpticsTools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1720" height="1300" as="geometry" />
+        </mxCell>
+
+        <!-- Presentation Layer Package -->
+        <mxCell id="presentation-package" value="Presentation Layer (表现层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="main-container">
+          <mxGeometry x="40" y="60" width="1640" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cli-subpkg" value="CLI Module (命令行模块)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="presentation-package">
+          <mxGeometry x="40" y="40" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-commands" value="Commands" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="cli-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-validators" value="Validators" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="cli-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-formatters" value="Formatters" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="cli-subpkg">
+          <mxGeometry x="260" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-formats" value="Formats" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="cli-subpkg">
+          <mxGeometry x="380" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gui-subpkg" value="GUI Module (图形界面模块)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="presentation-package">
+          <mxGeometry x="580" y="40" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-pages" value="Pages" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="gui-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-components" value="Components" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="gui-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-state" value="State Management" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="gui-subpkg">
+          <mxGeometry x="260" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-subpkg" value="API Client" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="presentation-package">
+          <mxGeometry x="1120" y="40" width="460" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="api-client" value="REST Client" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="api-subpkg">
+          <mxGeometry x="20" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="api-websocket" value="WebSocket Client" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="api-subpkg">
+          <mxGeometry x="160" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Service Layer Package -->
+        <mxCell id="service-package" value="Service Layer (服务层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="main-container">
+          <mxGeometry x="40" y="340" width="1640" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-service-pkg" value="Task Service (任务服务)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="service-package">
+          <mxGeometry x="40" y="40" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="task-mgmt" value="TaskManagement" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-pkg">
+          <mxGeometry x="20" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-sched" value="TaskScheduling" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-pkg">
+          <mxGeometry x="160" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-monitor" value="TaskMonitoring" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-pkg">
+          <mxGeometry x="300" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comp-service-pkg" value="Computation Service (计算服务)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="service-package">
+          <mxGeometry x="580" y="40" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-exec" value="ComputationExecution" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-pkg">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="result-proc" value="ResultProcessing" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-pkg">
+          <mxGeometry x="180" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="prog-track" value="ProgressTracking" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-pkg">
+          <mxGeometry x="320" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ssh-service-pkg" value="SSH Service (SSH服务)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="service-package">
+          <mxGeometry x="1120" y="40" width="460" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-mgmt" value="ConnectionManagement" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="ssh-service-pkg">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-exec" value="RemoteExecution" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="ssh-service-pkg">
+          <mxGeometry x="180" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="file-trans" value="FileTransfer" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="ssh-service-pkg">
+          <mxGeometry x="320" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Layer Package -->
+        <mxCell id="domain-package" value="Domain Layer (领域层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="main-container">
+          <mxGeometry x="40" y="620" width="1640" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entities-subpkg" value="Entities (实体)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="40" y="40" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="task-entity" value="Task" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="entities-subpkg">
+          <mxGeometry x="20" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="result-entity" value="ComputationResult" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="entities-subpkg">
+          <mxGeometry x="120" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="user-entity" value="User" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="entities-subpkg">
+          <mxGeometry x="20" y="100" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="config-entity" value="Config" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="entities-subpkg">
+          <mxGeometry x="120" y="100" width="80" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="value-obj" value="Value Objects (值对象)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="360" y="40" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="task-status" value="TaskStatus" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="value-obj">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-priority" value="TaskPriority" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="value-obj">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-type" value="TaskType" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="value-obj">
+          <mxGeometry x="20" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wave-params" value="WavefrontParameters" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="value-obj">
+          <mxGeometry x="140" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repos-subpkg" value="Repositories (仓储接口)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="680" y="40" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="task-repo" value="TaskRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-subpkg">
+          <mxGeometry x="20" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="user-repo" value="UserRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-subpkg">
+          <mxGeometry x="160" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="result-repo" value="ResultRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-subpkg">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="events-subpkg" value="Events (领域事件)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="1000" y="40" width="300" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="task-created" value="TaskCreated" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="events-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-started" value="TaskStarted" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="events-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-completed" value="TaskCompleted" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="events-subpkg">
+          <mxGeometry x="20" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-failed" value="TaskFailed" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="events-subpkg">
+          <mxGeometry x="160" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="exceptions-subpkg" value="Exceptions (领域异常)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="1340" y="40" width="260" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="task-not-found" value="TaskNotFoundException" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="exceptions-subpkg">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid-param" value="InvalidParameterException" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="exceptions-subpkg">
+          <mxGeometry x="20" y="100" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="extensions-subpkg" value="Extensions (扩展接口)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="domain-package">
+          <mxGeometry x="40" y="200" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-if" value="PluginInterface" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="extensions-subpkg">
+          <mxGeometry x="20" y="20" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="engine-if" value="EngineInterface" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="extensions-subpkg">
+          <mxGeometry x="140" y="20" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Computation Layer Package -->
+        <mxCell id="computation-package" value="Computation Layer (计算层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="main-container">
+          <mxGeometry x="40" y="980" width="1640" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="engines-subpkg" value="Engines (计算引擎)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="computation-package">
+          <mxGeometry x="40" y="40" width="400" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="wave-eng" value="WavefrontEngine" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="engines-subpkg">
+          <mxGeometry x="20" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ray-trace-eng" value="RayTracingEngine" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="engines-subpkg">
+          <mxGeometry x="160" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fft-eng" value="FFTAnalysisEngine" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="engines-subpkg">
+          <mxGeometry x="20" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="engine-reg" value="EngineRegistry" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="engines-subpkg">
+          <mxGeometry x="160" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="models-subpkg" value="Models (计算模型)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="computation-package">
+          <mxGeometry x="480" y="40" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="wave-params-model" value="WavefrontParameters" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="models-subpkg">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ray-params-model" value="RayTracingParameters" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="models-subpkg">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fft-params-model" value="FFTParameters" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="models-subpkg">
+          <mxGeometry x="20" y="160" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="processors-subpkg" value="Processors (处理器)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="computation-package">
+          <mxGeometry x="820" y="40" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="result-processor" value="ResultProcessor" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="processors-subpkg">
+          <mxGeometry x="20" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="visualizer" value="Visualizer" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="processors-subpkg">
+          <mxGeometry x="20" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="data-analyzer" value="DataAnalyzer" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="processors-subpkg">
+          <mxGeometry x="20" y="160" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="utils-subpkg" value="Utils (工具函数)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="computation-package">
+          <mxGeometry x="1160" y="40" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="math-utils" value="MathUtils" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="utils-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="optical-utils" value="OpticalUtils" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="utils-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="plot-utils" value="PlotUtils" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="utils-subpkg">
+          <mxGeometry x="260" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="zernike-utils" value="ZernikeUtils" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="utils-subpkg">
+          <mxGeometry x="20" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fft-utils" value="FFTUtils" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="utils-subpkg">
+          <mxGeometry x="160" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure Layer Package -->
+        <mxCell id="infra-package" value="Infrastructure Layer (基础设施层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="main-container">
+          <mxGeometry x="40" y="1280" width="1640" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="database-subpkg" value="Database (数据库)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="infra-package">
+          <mxGeometry x="40" y="40" width="280" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="db-models" value="Models" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="database-subpkg">
+          <mxGeometry x="20" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="db-session" value="Session" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="database-subpkg">
+          <mxGeometry x="120" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="db-migrations" value="Migrations" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="database-subpkg">
+          <mxGeometry x="20" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repos-impl-subpkg" value="Repositories (仓储实现)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="infra-package">
+          <mxGeometry x="360" y="40" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-task-repo" value="SqlTaskRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-subpkg">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-user-repo" value="SqlUserRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-subpkg">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-result-repo" value="SqlResultRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-subpkg">
+          <mxGeometry x="20" y="160" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="storage-subpkg" value="Storage (存储)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="infra-package">
+          <mxGeometry x="700" y="40" width="280" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="file-storage" value="FileStorage" style="folder;whiteSpace=wrap;html=1;" vertex="1" parent="storage-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="object-storage" value="ObjectStorage" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="storage-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-storage" value="CacheStorage" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="storage-subpkg">
+          <mxGeometry x="20" y="100" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="config-subpkg" value="Config (配置)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="infra-package">
+          <mxGeometry x="1020" y="40" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="settings" value="Settings" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="config-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="logging-config" value="LoggingConfig" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="config-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="db-config" value="DatabaseConfig" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="config-subpkg">
+          <mxGeometry x="20" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="external-subpkg" value="External (外部服务)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="infra-package">
+          <mxGeometry x="1360" y="40" width="260" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh-client" value="SSHClient" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="external-subpkg">
+          <mxGeometry x="20" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="email-service" value="EmailService" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="external-subpkg">
+          <mxGeometry x="140" y="40" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows for dependencies -->
+        <mxCell id="arrow-down1" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="presentation-package" target="service-package">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="320" as="sourcePoint" />
+            <mxPoint x="910" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-down2" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="service-package" target="domain-package">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="620" as="sourcePoint" />
+            <mxPoint x="910" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-down3" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="domain-package" target="computation-package">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="980" as="sourcePoint" />
+            <mxPoint x="910" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-down4" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="computation-package" target="infra-package">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="1280" as="sourcePoint" />
+            <mxPoint x="910" y="1230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

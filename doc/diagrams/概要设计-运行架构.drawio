@@ -1,0 +1,224 @@
+<mxfile host="app.diagrams.net" modified="2026-01-23T00:00:00.000Z" agent="5.0" etag="v1.0" version="14.0.0" type="device">
+  <diagram id="optics-tools-runtime-architecture" name="概要设计-运行架构">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Main Container -->
+        <mxCell id="system-runtime" value="System Runtime" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1720" height="1500" as="geometry" />
+        </mxCell>
+
+        <!-- Presentation Layer -->
+        <mxCell id="pres-layer" value="Presentation Layer (表现层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="system-runtime">
+          <mxGeometry x="40" y="60" width="1640" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cli-process" value="CLI Process&#xa;(Main Thread)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="pres-layer">
+          <mxGeometry x="40" y="40" width="400" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-desc1" value="- CLI&#xa;- Event Loop&#xa;- HTTP Server" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="cli-process">
+          <mxGeometry x="20" y="80" width="360" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gui-process" value="GUI Process&#xa;(Streamlit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="pres-layer">
+          <mxGeometry x="500" y="40" width="400" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-desc" value="- Web UI&#xa;- Reactive State&#xa;- User Interactions" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="gui-process">
+          <mxGeometry x="20" y="80" width="360" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user-interaction" value="User Interactions&#xa;- CLI Commands&#xa;- GUI Events&#xa;- HTTP Requests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="pres-layer">
+          <mxGeometry x="960" y="40" width="620" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Service Layer -->
+        <mxCell id="service-layer" value="Service Layer (服务层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="system-runtime">
+          <mxGeometry x="40" y="360" width="1640" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-service-box" value="Task Service (任务服务)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="service-layer">
+          <mxGeometry x="40" y="40" width="400" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="task-manager" value="Task Manager" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-scheduler" value="Task Scheduler" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-box">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-monitor" value="Task Monitor" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="task-service-box">
+          <mxGeometry x="20" y="160" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comp-service-box" value="Computation Service (计算服务)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="service-layer">
+          <mxGeometry x="500" y="40" width="400" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="engine-registry" value="Engine Registry" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task-executor" value="Task Executor" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-box">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="result-processor" value="Result Processor" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="comp-service-box">
+          <mxGeometry x="20" y="160" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ssh-service-box" value="SSH Service (SSH服务)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="service-layer">
+          <mxGeometry x="960" y="40" width="400" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-pool" value="Connection Pool" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="ssh-service-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-executor" value="Remote Executor" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="ssh-service-box">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-queue-box" value="Task Queue (任务队列)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="service-layer">
+          <mxGeometry x="1400" y="40" width="220" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="pending-queue" value="Pending Queue" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="task-queue-box">
+          <mxGeometry x="30" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="inprogress-queue" value="InProgress Queue" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="task-queue-box">
+          <mxGeometry x="30" y="100" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="priority-queue" value="Priority Queue" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="task-queue-box">
+          <mxGeometry x="30" y="160" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Layer -->
+        <mxCell id="domain-layer" value="Domain Layer (领域层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="system-runtime">
+          <mxGeometry x="40" y="700" width="1640" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="event-bus-box" value="Event Bus (事件总线)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="domain-layer">
+          <mxGeometry x="40" y="40" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="event-publisher" value="Event Publisher" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="event-bus-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="event-dispatcher" value="Event Dispatcher" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="event-bus-box">
+          <mxGeometry x="20" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="event-handlers-box" value="Event Handlers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="500" y="40" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="handler-list" value="- TaskPersistenceHandler&#xa;- TaskLogHandler&#xa;- TaskNotificationHandler&#xa;- AuditHandler" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="event-handlers-box">
+          <mxGeometry x="20" y="40" width="360" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repo-interface-box" value="Repository Interface (仓储接口)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="domain-layer">
+          <mxGeometry x="960" y="40" width="620" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="task-repo-if" value="TaskRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repo-interface-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="user-repo-if" value="UserRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repo-interface-box">
+          <mxGeometry x="180" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="result-repo-if" value="ResultRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repo-interface-box">
+          <mxGeometry x="340" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Computation Layer -->
+        <mxCell id="comp-layer" value="Computation Layer (计算层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="system-runtime">
+          <mxGeometry x="40" y="960" width="1640" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wavefront-eng-box" value="Wavefront Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="40" y="40" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="wave-features" value="- Grid Initialization&#xa;- Aperture Calculation&#xa;- Zernike Aberration&#xa;- Diffraction Propagation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="wavefront-eng-box">
+          <mxGeometry x="20" y="40" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ray-eng-box" value="Ray Tracing Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="320" y="40" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ray-features" value="- Ray Generation&#xa;- Surface Intersection&#xa;- Energy Calculation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="ray-eng-box">
+          <mxGeometry x="20" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fft-eng-box" value="FFT Analysis Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" vertex="1" parent="comp-layer">
+          <mxGeometry x="600" y="40" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fft-features" value="- Signal Sampling&#xa;- FFT Transform&#xa;- Spectrum Analysis" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="fft-eng-box">
+          <mxGeometry x="20" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure Layer -->
+        <mxCell id="infra-layer" value="Infrastructure Layer (基础设施层)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="system-runtime">
+          <mxGeometry x="40" y="1220" width="1640" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="database-box" value="Database (SQLModel)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="40" y="40" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="db-features" value="- Task Models&#xa;- Query Operations&#xa;- Transaction Management" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="database-box">
+          <mxGeometry x="20" y="40" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="file-storage-box" value="File Storage (FileSystem)" style="folder;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="380" y="40" width="300" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="config-box" value="Config (YAML)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="720" y="40" width="300" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repos-impl-box" value="Repositories (Impl)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" vertex="1" parent="infra-layer">
+          <mxGeometry x="1060" y="40" width="520" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-task-repo" value="SqlTaskRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-box">
+          <mxGeometry x="20" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-user-repo" value="SqlUserRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-box">
+          <mxGeometry x="180" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-result-repo" value="SqlResultRepository" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="repos-impl-box">
+          <mxGeometry x="340" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flow Arrows -->
+        <mxCell id="arrow1" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="pres-layer" target="service-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="360" as="sourcePoint" />
+            <mxPoint x="910" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow2" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="service-layer" target="domain-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="700" as="sourcePoint" />
+            <mxPoint x="910" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow3" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="domain-layer" target="comp-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="960" as="sourcePoint" />
+            <mxPoint x="910" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow4" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;" edge="1" parent="1" source="comp-layer" target="infra-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="860" y="1220" as="sourcePoint" />
+            <mxPoint x="910" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow5" value="" style="endArrow=classic;html=1;strokeWidth=2;curved=1;dashed=1;" edge="1" parent="1" source="infra-layer" target="domain-layer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1320" y="1220" as="sourcePoint" />
+            <mxPoint x="1370" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Side Notes -->
+        <mxCell id="note1" value="Shared Resources:&#xa;- Task Queue (Thread-Safe)&#xa;- Database Connection Pool&#xa;- File System (Locks)&#xa;- Event Bus" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="system-runtime">
+          <mxGeometry x="1400" y="280" width="260" height="100" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

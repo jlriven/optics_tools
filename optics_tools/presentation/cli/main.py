@@ -195,7 +195,277 @@ def show_task(task_id: str = typer.Argument(..., help="任务ID")):
         typer.echo(f"❌ 无效的任务ID: {task_id}")
 
 
+@tasks_app.command("show")
+def show_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """显示任务详情"""
+    try:
+        # 验证UUID格式
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_engine = get_database_engine(config.database)
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    # 获取任务
+    Task = task_service.get_task_by_id(task_uuid)
+    
+    if Task is None:
+        typer.echo(f"❌ 任务不存在: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 显示任务信息
+    typer.echo(f"📋 任务详情: {task_id}")
+    typer.echo(f"  标题: {Task.title}")
+    if Task.description:
+        typer.echo(f"  描述: {Task.description}")
+    typer.echo(f"  类型: {Task.task_type.value}")
+    typer.echo(f"  状态: {Task.status.value}")
+    typer.echo(f"  优先级: {Task.priority.value}")
+    if Task.tags:
+        typer.echo(f"  标签: {', '.join(Task.tags)}")
+    typer.echo(f"  创建时间: {Task.created_at}")
+    typer.echo(f"  更新时间: {Task.updated_at}")
+
+
+@tasks_app.command("start")
+def start_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """启动任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.start_task(task_uuid)
+        typer.echo(f"✅ 任务已启动: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+        if Task.started_at:
+            typer.echo(f"  启动时间: {Task.started_at}")
+    except ValueError as e:
+        typer.echo(f"❌ 启动失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("pause")
+def pause_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """暂停任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.pause_task(task_uuid)
+        typer.echo(f"✅ 任务已暂停: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+    except ValueError as e:
+        typer.echo(f"❌ 暂停失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("resume")
+def resume_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """恢复任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.resume_task(task_uuid)
+        typer.echo(f"✅ 任务已恢复: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+    except ValueError as e:
+        typer.echo(f"❌ 恢复失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("cancel")
+def cancel_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """取消任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.cancel_task(task_uuid, "用户取消")
+        typer.echo(f"✅ 任务已取消: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+    except ValueError as e:
+        typer.echo(f"❌ 取消失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("complete")
+def complete_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """完成任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    computation_time: float = typer.Option(None, "--time", help="计算时间（秒）", default=0.0)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.complete_task(task_uuid, computation_time)
+        typer.echo(f"✅ 任务已完成: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+        if Task.completed_at:
+            typer.echo(f"  完成时间: {Task.completed_at}")
+        typer.echo(f"  计算时间: {Task.computation_time} 秒")
+    except ValueError as e:
+        typer.echo(f"❌ 完成失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("fail")
+def fail_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """标记任务失败"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    error_message: str = typer.Option(None, "--message", "-m", help="错误消息")
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        Task = task_service.fail_task(task_uuid, error_message)
+        typer.echo(f"✅ 任务已标记为失败: {task_id}")
+        typer.echo(f"  当前状态: {Task.status.value}")
+        if Task.failed_at:
+            typer.echo(f"  失败时间: {Task.failed_at}")
+        if Task.error_message:
+            typer.echo(f"  错误: {Task.error_message}")
+    except ValueError as e:
+        typer.echo(f"❌ 标记失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("delete")
+def delete_task(task_id: str = typer.Argument(..., help="任务ID")):
+    """删除任务"""
+    try:
+        task_uuid = UUID(task_id)
+    except ValueError:
+        typer.echo(f"❌ 无效的任务ID: {task_id}")
+        raise typer.Exit(code=1)
+    
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        success = task_service.delete_task(task_uuid)
+        if success:
+            typer.echo(f"✅ 任务已删除: {task_id}")
+        else:
+            typer.echo(f"❌ 删除失败: {task_id}")
+            raise typer.Exit(code=1)
+    except ValueError as e:
+        typer.echo(f"❌ 删除失败: {e}")
+        raise typer.Exit(code=1)
+
+
+@tasks_app.command("search")
+def search_tasks(query: str = typer.Argument(..., help="搜索查询")):
+    """搜索任务"""
+    # 初始化服务和数据库
+    config = get_config()
+    from ...infrastructure.database.connection import DatabaseManager
+    db_manager = DatabaseManager(config.database.url if config.database and config.database.url else "sqlite:///./tasks.db")
+    from ...infrastructure.repositories.task_repository_impl import TaskRepositoryImpl
+    task_repo = TaskRepositoryImpl(db_manager)
+    from ...service.task_service import TaskService
+    task_service = TaskService(task_repo)
+    
+    try:
+        tasks = task_repo.search(query)
+        if tasks:
+            typer.echo(f"🔍 搜索 '{query}' 找到 {len(tasks)} 个结果:")
+            for task in tasks:
+                status_icon = {"pending": "[P]", "in_progress": "[R]", "completed": "[C]", "failed": "[F]", "cancelled": "[X]"}
+                typer.echo(f"  {status_icon.get(task.status.value, "[?]")} {task.title} ({task.id})")
+        else:
+            typer.echo(f"🔍 搜索 '{query}' 未找到结果")
+    except Exception as e:
+        typer.echo(f"❌ 搜索失败: {e}")
+
+
 if __name__ == "__main__":
-    import sys
     exit_code = app()
     sys.exit(exit_code)
